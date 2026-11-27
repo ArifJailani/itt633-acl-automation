@@ -1,0 +1,41 @@
+# Sequence, action, protocol, source, optional source port, destination, optional destination port/flag
+direction: in
+management:
+  name: MGMT_SSH_ONLY
+  authorized: 192.168.99.10
+acls:
+  ADMIN_POLICY:
+    - "10 permit udp 192.168.10.0/24 192.168.40.20 eq 53"
+    - "20 permit tcp 192.168.10.0/24 192.168.40.20 eq 53"
+    - "30 permit tcp 192.168.10.0/24 192.168.40.10 eq 80"
+    - "40 permit tcp 192.168.10.0/24 192.168.40.10 eq 22"
+    - "50 permit tcp 192.168.10.0/24 192.168.40.30 eq 21"
+    - "60 permit tcp 192.168.10.0/24 192.168.40.30 range 50000 50010"
+    - "70 permit icmp 192.168.10.0/24 192.168.40.0/24 echo"
+    - "80 permit tcp 192.168.10.0/24 eq 22 192.168.99.10 established"
+    - "90 permit icmp 192.168.10.0/24 192.168.99.10 echo-reply"
+    - "100 permit ip 192.168.10.0/24 192.168.20.0/24"
+    - "110 deny ip 192.168.10.0/24 192.168.30.0/24"
+    - "120 deny ip 192.168.10.0/24 192.168.99.0/24"
+    - "130 deny ip any any"
+  STAFF_POLICY:
+    - "10 permit udp 192.168.20.0/24 192.168.40.20 eq 53"
+    - "20 permit tcp 192.168.20.0/24 192.168.40.20 eq 53"
+    - "30 permit tcp 192.168.20.0/24 192.168.40.10 eq 80"
+    - "40 permit icmp 192.168.20.0/24 192.168.40.0/24 echo"
+    - "50 permit tcp 192.168.20.0/24 eq 22 192.168.99.10 established"
+    - "60 permit icmp 192.168.20.0/24 192.168.99.10 echo-reply"
+    - "70 permit ip 192.168.20.0/24 192.168.10.0/24"
+    - "80 deny ip 192.168.20.0/24 192.168.30.0/24"
+    - "90 deny ip 192.168.20.0/24 192.168.99.0/24"
+    - "100 deny ip any any"
+  GUEST_POLICY:
+    - "10 permit udp 192.168.30.0/24 192.168.40.20 eq 53"
+    - "20 permit tcp 192.168.30.0/24 192.168.40.20 eq 53"
+    - "30 permit tcp 192.168.30.0/24 192.168.40.10 eq 80"
+    - "40 permit tcp 192.168.30.0/24 eq 22 192.168.99.10 established"
+    - "50 permit icmp 192.168.30.0/24 192.168.99.10 echo-reply"
+    - "60 deny ip 192.168.30.0/24 192.168.10.0/24"
+    - "70 deny ip 192.168.30.0/24 192.168.20.0/24"
+    - "80 deny ip 192.168.30.0/24 192.168.99.0/24"
+    - "90 deny ip any any"

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd /root/phase6
+export PYTHONPATH=/root/phase6/legacy-ssh
+exec /opt/acl-venv/bin/python lab.py "$@"

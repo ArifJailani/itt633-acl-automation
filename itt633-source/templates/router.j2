@@ -1,0 +1,12 @@
+{% for name, interface in targets.items() %}
+ip access-list extended {{ name }}
+{% for rule in rules[name] %}
+{{ rule }}
+{% endfor %}
+exit
+{% endfor %}
+{% for name, interface in targets.items() %}
+interface {{ interface }}
+ip access-group {{ name }} {{ direction }}
+exit
+{% endfor %}

@@ -1,0 +1,19 @@
+routers:
+  R1:
+    host: 192.168.99.1
+    device_type: cisco_ios
+    targets:
+      ADMIN_POLICY: FastEthernet0/1.10
+      STAFF_POLICY: FastEthernet0/1.20
+  R2:
+    host: 192.168.99.2
+    device_type: cisco_ios
+    targets:
+      GUEST_POLICY: FastEthernet0/1.30
+clients:
+  AdminPc1: 192.168.10.11
+  AdminPc2: 192.168.10.12
+  StaffPc1: 192.168.20.11
+  StaffPc2: 192.168.20.12
+  GuestPc1: 192.168.30.11
+  GuestPc2: 192.168.30.12
